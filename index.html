@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sayung Study Series IV — RE5 Mock Examination | ConnieM Private Tutor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0c1f3d;
+    --navy-deep:#081527;
+    --gold:#c6a15b;
+    --gold-bright:#e0bd7a;
+    --teal:#1f6f6a;
+    --teal-bright:#2f958e;
+    --cream:#f6f2ea;
+    --ink:#1c2430;
+    --muted:#6b7686;
+    --danger:#a4374a;
+    --card:#ffffff;
+    --border:#e3ddd0;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Source Sans 3', sans-serif;
+    line-height:1.5;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px 80px;}
+
+  /* HEADER */
+  header.hero{
+    background:
+      radial-gradient(1200px 400px at 15% -10%, rgba(198,161,91,0.25), transparent 60%),
+      linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color:#f3f0e8;
+    padding:40px 20px 34px;
+    border-bottom:4px solid var(--gold);
+  }
+  .hero-inner{max-width:920px;margin:0 auto;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    font-size:11.5px;
+    color:var(--gold-bright);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--gold-bright);display:inline-block;}
+  h1.title{
+    font-family:'Playfair Display', serif;
+    font-weight:800;
+    font-size:clamp(28px,4.2vw,42px);
+    margin:10px 0 4px;
+    letter-spacing:.2px;
+  }
+  .subtitle{color:#cdd6e4;font-size:15px;max-width:640px;}
+  .meta-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:22px;
+  }
+  .pill{
+    background:rgba(255,255,255,0.07);
+    border:1px solid rgba(198,161,91,0.4);
+    color:#f0ead9;
+    padding:7px 13px;
+    border-radius:100px;
+    font-size:12.5px;
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:.02em;
+  }
+  .pill strong{color:var(--gold-bright);}
+
+  /* INSTRUCTIONS */
+  .instructions{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-left:5px solid var(--teal);
+    border-radius:10px;
+    padding:20px 24px;
+    margin:-26px auto 0;
+    max-width:920px;
+    position:relative;
+    box-shadow:0 12px 28px -18px rgba(12,31,61,0.35);
+  }
+  .instructions h3{
+    margin:0 0 10px;
+    font-family:'Playfair Display', serif;
+    font-size:18px;
+    color:var(--navy);
+  }
+  .instructions ul{margin:0;padding-left:20px;font-size:14.5px;color:var(--ink);}
+  .instructions li{margin-bottom:5px;}
+  .instructions li b{color:var(--teal);}
+
+  /* CONTROL BAR */
+  .controlbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+    margin:26px 0 6px;
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:var(--cream);
+    padding:12px 0;
+  }
+  .timer{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:22px;
+    font-weight:600;
+    background:var(--navy);
+    color:var(--gold-bright);
+    padding:8px 16px;
+    border-radius:8px;
+    letter-spacing:.03em;
+    min-width:120px;
+    text-align:center;
+  }
+  .timer.warn{background:var(--danger);color:#fff;}
+  .progress-wrap{flex:1;min-width:180px;}
+  .progress-label{font-size:12px;color:var(--muted);font-family:'IBM Plex Mono', monospace;margin-bottom:5px;display:flex;justify-content:space-between;}
+  .progress-bar{height:8px;background:#e3ddd0;border-radius:6px;overflow:hidden;}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));width:0%;transition:width .25s ease;}
+  button.btn{
+    font-family:'Source Sans 3', sans-serif;
+    font-weight:600;
+    font-size:14px;
+    border:none;
+    border-radius:8px;
+    padding:11px 20px;
+    cursor:pointer;
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  button.btn:active{transform:translateY(1px);}
+  .btn-primary{background:var(--teal);color:#fff;}
+  .btn-primary:hover{background:var(--teal-bright);}
+  .btn-gold{background:var(--gold);color:var(--navy-deep);}
+  .btn-gold:hover{background:var(--gold-bright);}
+  .btn-outline{background:transparent;color:var(--navy);border:1.5px solid var(--navy);}
+  .btn-outline:hover{background:var(--navy);color:#fff;}
+
+  /* JUMP NAV */
+  .jumpnav{
+    display:grid;
+    grid-template-columns:repeat(10,1fr);
+    gap:7px;
+    margin:14px 0 30px;
+  }
+  .jumpnav button{
+    aspect-ratio:1;
+    border-radius:7px;
+    border:1.5px solid var(--border);
+    background:var(--card);
+    color:var(--muted);
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:600;
+    font-size:13px;
+    cursor:pointer;
+  }
+  .jumpnav button.answered{border-color:var(--teal);color:var(--teal);background:#eef7f6;}
+  .jumpnav button.current{background:var(--navy);color:#fff;border-color:var(--navy);}
+  @media (max-width:600px){.jumpnav{grid-template-columns:repeat(5,1fr);}}
+
+  /* QUESTION CARD */
+  .qcard{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:26px 26px 22px;
+    margin-bottom:22px;
+    box-shadow:0 10px 24px -18px rgba(12,31,61,0.25);
+  }
+  .qhead{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:14px;}
+  .qnum{
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    color:var(--navy);
+    font-size:15px;
+  }
+  .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:.06em;
+    padding:4px 9px;
+    border-radius:100px;
+    text-transform:uppercase;
+    white-space:nowrap;
+    font-weight:600;
+  }
+  .tag.tricky{background:#fbeecb;color:#8a6412;}
+  .tag.supertricky{background:#f6dbe0;color:var(--danger);}
+  .cat{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    color:var(--muted);
+    letter-spacing:.05em;
+  }
+  .qtext{font-size:16px;color:var(--ink);margin-bottom:16px;}
+  .options{display:flex;flex-direction:column;gap:10px;}
+  .opt{
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+    border:1.5px solid var(--border);
+    border-radius:9px;
+    padding:12px 14px;
+    cursor:pointer;
+    font-size:14.5px;
+    background:#fcfbf8;
+  }
+  .opt:hover{border-color:var(--teal);}
+  .opt.selected{border-color:var(--teal);background:#eef7f6;}
+  .opt .letter{
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:700;
+    color:var(--teal);
+    min-width:20px;
+  }
+  .opt.selected .letter{color:var(--teal);}
+  .opt.correct{border-color:var(--teal);background:#e4f4ec;}
+  .opt.correct .letter{color:var(--teal);}
+  .opt.incorrect{border-color:var(--danger);background:#fbeaec;}
+  .opt.incorrect .letter{color:var(--danger);}
+  .qnavrow{display:flex;justify-content:space-between;margin-top:18px;}
+
+  .explain{
+    margin-top:16px;
+    background:#faf6ea;
+    border-left:4px solid var(--gold);
+    padding:14px 16px;
+    border-radius:6px;
+    font-size:13.8px;
+    display:none;
+  }
+  .explain.show{display:block;}
+  .explain .ref{
+    display:block;
+    margin-top:8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:var(--teal);
+  }
+
+  /* RESULTS */
+  .results{display:none;}
+  .results.show{display:block;}
+  .score-card{
+    background:linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color:#f3f0e8;
+    border-radius:14px;
+    padding:34px 30px;
+    text-align:center;
+    margin:26px 0;
+    border:1px solid var(--gold);
+  }
+  .score-num{
+    font-family:'Playfair Display', serif;
+    font-weight:800;
+    font-size:56px;
+    color:var(--gold-bright);
+    margin:6px 0;
+  }
+  .score-sub{color:#cdd6e4;font-size:14px;}
+  .breakdown{display:flex;justify-content:center;gap:26px;margin-top:20px;flex-wrap:wrap;}
+  .breakdown div{font-family:'IBM Plex Mono', monospace;font-size:13px;}
+  .breakdown b{display:block;font-size:20px;color:var(--gold-bright);}
+  .verdict{margin-top:16px;font-size:14px;color:var(--gold-bright);font-weight:600;}
+
+  footer{
+    text-align:center;
+    color:var(--muted);
+    font-size:12.5px;
+    margin-top:40px;
+    font-family:'IBM Plex Mono', monospace;
+  }
+
+  #examBody.locked .opt{cursor:default;}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">ConnieM Private Tutor · Sayung Study Series IV</div>
+    <h1 class="title">RE5 Mock Examination</h1>
+    <div class="subtitle">Regulatory Examination for Representatives — a harder-than-real, no-easy-marks practice set covering FAIS, FICA, the FST, the Ombud and the Code of Conduct.</div>
+    <div class="meta-row">
+      <span class="pill"><strong>20</strong> questions</span>
+      <span class="pill"><strong>30</strong> min timed</span>
+      <span class="pill">Tricky · Super Tricky only</span>
+      <span class="pill">FAIS · FICA · FSR Act · Ombud</span>
+      <span class="pill">Verified to <strong>July 2026</strong></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="instructions">
+    <h3>How to use this paper</h3>
+    <ul>
+      <li>Every question here is <b>Tricky</b> or <b>Super Tricky</b> — this set is deliberately harder than the real RE5 paper. Read every word.</li>
+      <li>Choose the single best answer. In case studies, at least one distractor will be technically true but answers the wrong question.</li>
+      <li>Where two options look correct, re-read for the word that narrows it: a date, "must" vs "may," or whose obligation it actually is.</li>
+      <li>You'll see an explanation and legislative reference the moment you answer each question, so you can learn as you go — or answer all 20 first, then use "Jump to unanswered" to catch anything you skipped before submitting.</li>
+      <li>Allow yourself 30 minutes. The timer starts the moment you answer your first question.</li>
+    </ul>
+  </div>
+
+  <div class="controlbar">
+    <div class="timer" id="timerDisplay">30:00</div>
+    <div class="progress-wrap">
+      <div class="progress-label"><span>Progress</span><span id="progressText">0 / 20 answered</span></div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+    <button class="btn btn-gold" id="submitBtn">Submit Exam</button>
+  </div>
+
+  <div class="jumpnav" id="jumpNav"></div>
+
+  <div id="examBody"></div>
+
+  <div style="text-align:center;margin:10px 0 30px;">
+    <button class="btn btn-gold" id="submitBtn2">Submit Exam</button>
+  </div>
+
+  <div class="results" id="results">
+    <div class="score-card">
+      <div class="eyebrow" style="justify-content:center;">Your Result</div>
+      <div class="score-num" id="scoreNum">0 / 20</div>
+      <div class="score-sub" id="scorePct">0%</div>
+      <div class="breakdown">
+        <div><b id="bdTricky">0/0</b>Tricky</div>
+        <div><b id="bdSuper">0/0</b>Super Tricky</div>
+      </div>
+      <div class="verdict" id="verdict"></div>
+    </div>
+    <div style="text-align:center;margin-bottom:20px;">
+      <button class="btn btn-outline" id="retakeBtn">Retake Exam</button>
+    </div>
+  </div>
+
+  <footer>ConnieM Private Tutor · Sayung Study Series IV · Prepared for FSCA RE5 Examination Preparation · Not an official FSCA publication</footer>
+</div>
+
+<script>
+const QUESTIONS = [
+{
+  tag:"TRICKY", cat:"DEFINITION",
+  q:"Which of the following would be classified as a \u201cjuristic representative\u201d under the FAIS Act, rather than a natural-person representative?",
+  opts:[
+    "A tied agent employed directly by an insurer",
+    "A brokerage (Pty) Ltd, itself authorised to act as a representative of an FSP under a mandate agreement",
+    "A sole proprietor trading as an independent broker under his own name",
+    "A call centre employee who advises on funeral policies"
+  ],
+  correct:1,
+  explain:"A juristic representative is a juristic person (a company, close corporation, or similar entity) appointed to render financial services as a representative of an FSP. Because it is not a natural person, it must itself appoint a key individual to manage and oversee its representative activities \u2014 a requirement that doesn\u2019t apply to natural-person representatives like the tied agent, sole proprietor, or call centre employee.",
+  ref:"FAIS Act 37 of 2002, section 1(1) \u2014 definitions of \u201crepresentative\u201d and \u201ckey individual\u201d"
+},
+{
+  tag:"SUPER TRICKY", cat:"CASE STUDY / DATE",
+  q:"On 15 July 2026, a traveller leaves South Africa carrying cash equivalent to R120,000 without declaring it at the border. Which statement correctly reflects the legal position?",
+  opts:[
+    "No offence is committed, since FICA only regulates transactions through accountable institutions, not cross-border travel",
+    "Section 30 of FICA (in force from 1 July 2026) requires reporting of cash or bearer negotiable instruments above the prescribed threshold moving across the border, with sections 54 and 55 creating offences for non-compliance and section 70 providing search, seizure and forfeiture powers",
+    "The traveller need only declare the cash to SARS Customs for duty purposes \u2014 FICA itself has no cross-border cash provisions",
+    "This is only reportable if the destination country requests South African cooperation under a mutual legal assistance treaty"
+  ],
+  correct:1,
+  explain:"Sections 30, 54, 55 and 70 of FICA were dormant provisions brought into force on 1 July 2026 by Proclamation Notice 317 (Government Gazette 54783, published 5 June 2026). Together they create an on-demand reporting mechanism for cross-border cash and bearer negotiable instruments, two separate offences for non-compliance, and search, seizure and forfeiture powers \u2014 a closed gap in South Africa's AML framework that candidates sitting RE5 after mid-2026 should expect to see tested.",
+  ref:"FICA 38 of 2001, sections 30, 54, 55 & 70 (commenced 1 July 2026, Proclamation Notice 317)"
+},
+{
+  tag:"TRICKY", cat:"CASE STUDY",
+  q:"Under the General Code of Conduct's conflict of interest provisions, which of the following is most likely to fall under the \u201cimmaterial financial interest\u201d exclusion, and therefore not require specific disclosure and management as a conflict?",
+  opts:[
+    "A R15,000 cash incentive tied to placing more than R1 million of new business with a specific product supplier",
+    "An all-expenses-paid overseas conference trip contingent on meeting a sales target",
+    "A branded pen and diary of negligible value, received at a product supplier's year-end function and not contingent on any sales performance",
+    "An ongoing commission override linked to the volume of business a representative places with a supplier"
+  ],
+  correct:2,
+  explain:"The Code's de minimis exclusion for \u201cimmaterial financial interests\u201d is aimed at low-value, non-performance-linked gifts of this kind \u2014 not incentives tied, directly or indirectly, to sales volumes or targets. Cash incentives, travel contingent on targets, and volume-linked overrides all fall squarely within the broad \u201cfinancial interest\u201d definition and must be identified, managed and (where required) disclosed under the FSP's conflict of interest management policy.",
+  ref:"General Code of Conduct (BN 80 of 2003), conflict of interest provisions"
+},
+{
+  tag:"SUPER TRICKY", cat:"CASE STUDY / DATE",
+  q:"An FSP debars a representative on 1 August. The representative does not request written reasons for the decision. By when must he lodge an application for reconsideration with the Financial Services Tribunal, absent condonation?",
+  opts:[
+    "Within 30 days \u2014 by 31 August",
+    "Within 60 days \u2014 by around 30 September",
+    "Within 6 months \u2014 by 1 February the following year",
+    "There is no time limit for reconsideration applications relating to debarment"
+  ],
+  correct:1,
+  explain:"Under section 230 of the FSR Act, an aggrieved person has 60 days from being notified of the decision to apply for reconsideration to the Financial Services Tribunal. The shorter 30-day period only applies where the applicant specifically requested written reasons under section 229 \u2014 which did not happen here. Candidates often default to 30 days as a blanket rule; it's actually the exception, not the norm.",
+  ref:"Financial Sector Regulation Act 9 of 2017, sections 229\u2013230"
+},
+{
+  tag:"SUPER TRICKY", cat:"CASE STUDY / DATE",
+  q:"An FSP debars a representative on 1 March. Which statement correctly reflects its notification duties to the FSCA?",
+  opts:[
+    "Both notify and provide grounds/reasons by 6 March (5 days for both)",
+    "Notify the FSCA by 6 March (within 5 days); provide the grounds and reasons for the debarment by 16 March (within 15 days)",
+    "Notify the FSCA by 16 March (within 15 days); provide the grounds and reasons by 6 March (within 5 days)",
+    "Both within 30 days \u2014 by 31 March"
+  ],
+  correct:1,
+  explain:"Section 14(4) of the FAIS Act splits this into two separate deadlines: the FSP must notify the FSCA of the debarment itself within 5 days, and separately provide the grounds and reasons for the debarment within 15 days. Collapsing these into a single deadline \u2014 in either direction \u2014 is the exact trap this question is built to expose.",
+  ref:"FAIS Act 37 of 2002, section 14(4)(d)\u2013(e)"
+},
+{
+  tag:"TRICKY", cat:"DEFINITION",
+  q:"Which statement about the role of a Compliance Officer under the FAIS Act is correct?",
+  opts:[
+    "A compliance officer must be a registered representative of the FSP",
+    "A compliance officer must meet fit and proper requirements applicable to that role, including honesty, integrity, competence and operational ability",
+    "An FSP may never have more than one compliance officer, regardless of its size",
+    "Only Category II (discretionary) FSPs are required to appoint a compliance officer"
+  ],
+  correct:1,
+  explain:"Section 17 of the FAIS Act and the fit and proper requirements apply equally to compliance officers, who must independently satisfy honesty and integrity, competence, and operational ability standards \u2014 they are not required to be representatives, larger FSPs may appoint more than one, and the requirement is not restricted to Category II FSPs.",
+  ref:"FAIS Act 37 of 2002, section 17; Board Notice 194 of 2017"
+},
+{
+  tag:"SUPER TRICKY", cat:"CASE STUDY",
+  q:"An FSP renders financial services that include making investment decisions on behalf of clients under a discretionary mandate, without seeking the client's prior approval for each individual transaction. Which FSP licence category does this require?",
+  opts:[
+    "Category I",
+    "Category II",
+    "Category IIA",
+    "Category III"
+  ],
+  correct:1,
+  explain:"Category II covers discretionary FSPs \u2014 those exercising discretion to make investment decisions on a client's behalf without prior approval of each transaction. Category IIA is reserved for hedge fund FSPs, Category III covers administrative FSPs such as LISPs (which administer but don't exercise discretion), and Category I is the general advice/intermediary category without discretion.",
+  ref:"FAIS Act 37 of 2002, Board Notice on FSP categories"
+},
+{
+  tag:"SUPER TRICKY", cat:"CASE STUDY",
+  q:"During onboarding, a representative learns the client is the adult child of a sitting Cabinet Minister \u2014 a politically exposed person's immediate family member under FICA. What is the correct Customer Due Diligence approach?",
+  opts:[
+    "Refuse to onboard the client entirely, since PEPs and their families may never be accepted as clients",
+    "Apply standard due diligence only, since family members of PEPs fall outside the FICA definition",
+    "Apply enhanced due diligence, including senior management approval and establishing the source of wealth and funds",
+    "Apply enhanced due diligence, but only if the client transacts in cash"
+  ],
+  correct:2,
+  explain:"FICA's definition of a domestic or foreign PEP expressly extends to immediate family members and known close associates. Once identified, the accountable institution must apply enhanced due diligence \u2014 including senior management sign-off and establishing source of wealth and funds \u2014 regardless of whether the transaction happens to involve cash.",
+  ref:"FICA 38 of 2001, Schedule 3A \u2014 definitions and enhanced due diligence for PEPs"
+},
+{
+  tag:"TRICKY", cat:"DATE",
+  q:"For how long must an FSP retain records relating to a resolved client complaint, measured from the date the complaint was resolved?",
+  opts:[
+    "1 year",
+    "3 years",
+    "5 years",
+    "Indefinitely"
+  ],
+  correct:2,
+  explain:"Complaint records fall under the same 5-year minimum retention standard that applies broadly to FAIS record-keeping (advice records, complaints, and related documentation). Candidates sometimes assume complaint files need shorter retention since the matter is \u201cclosed\u201d \u2014 the resolution date starts the clock, but the period is the same 5 years.",
+  ref:"General Code of Conduct (BN 80 of 2003), record-keeping provisions"
+},
+{
+  tag:"SUPER TRICKY", cat:"CASE STUDY",
+  q:"An insurer imposes onerous, undisclosed conditions that make it difficult for a policyholder to switch products, cancel, or lodge a claim after the point of sale. Which Treating Customers Fairly outcome is most directly engaged?",
+  opts:[
+    "Outcome 1 \u2014 products and services are designed to meet the needs of identified customer groups",
+    "Outcome 4 \u2014 advice given is suitable and takes account of client circumstances",
+    "Outcome 5 \u2014 products perform as customers have been led to expect, and service is of an acceptable standard",
+    "Outcome 6 \u2014 customers do not face unreasonable post-sale barriers to change product, switch provider, submit a claim or make a complaint"
+  ],
+  correct:3,
+  explain:"Outcome 6 is specifically aimed at post-sale conduct \u2014 the imposition of unreasonable barriers to exit, claims, or complaints. Outcomes 1, 4 and 5 concern pre-sale design, advice suitability, and product/service performance respectively, which are not what's being tested by an obstructive post-sale process.",
+  ref:"FSCA Treating Customers Fairly (TCF) framework, Outcome 6"
+},
+{
+  tag:"SUPER TRICKY", cat:"CASE STUDY",
+  q:"A client complains to the FAIS Ombud that her unit trust investment underperformed the market over five years. She has no evidence of any express performance guarantee. What is the most accurate outcome?",
+  opts:[
+    "The Ombud has full jurisdiction over investment performance complaints regardless of any guarantee",
+    "The Ombud may generally not entertain a pure performance complaint unless the performance was guaranteed in express terms, or the underperformance is so deficient as to raise a prima facie presumption of fraud, negligence or maladministration",
+    "The Ombud must refer all investment performance complaints directly to the FSCA without investigation",
+    "The Ombud can only assist if the loss claimed exceeds R3,500,000"
+  ],
+  correct:1,
+  explain:"The FAIS Ombud's mandate specifically excludes complaints purely about investment performance, unless that performance was expressly guaranteed, or the shortfall is severe enough to suggest fraud, negligence, or maladministration by the FSP. Ordinary market-driven underperformance, without more, sits outside the Ombud's jurisdiction.",
+  ref:"FAIS Ombud mandate, as published by the Office of the FAIS Ombud"
+},
+{
+  tag:"TRICKY", cat:"EXAMPLE",
+  q:"A representative submits a Suspicious Transaction Report to the FIC about a client's transaction. May she tell the client that a report has been, or will be, filed?",
+  opts:[
+    "Yes, provided the client is a long-standing customer",
+    "Yes, but only if given in writing",
+    "No \u2014 disclosing that an STR has been or will be filed is a \u201ctipping-off\u201d offence under FICA",
+    "Yes, provided the FSP's compliance officer approves it first"
+  ],
+  correct:2,
+  explain:"FICA's tipping-off provisions make it a criminal offence to disclose to a client (or anyone else who might alert the client) that a suspicious transaction report has been or is about to be filed, or that an investigation is underway \u2014 regardless of the client's history, the format of disclosure, or internal sign-off.",
+  ref:"FICA 38 of 2001, tipping-off offence provisions"
+},
+{
+  tag:"SUPER TRICKY", cat:"CASE STUDY",
+  q:"A representative advises a client to replace an existing long-term policy with a new one. Under the General Code of Conduct, what must she additionally do beyond ordinary suitability advice?",
+  opts:[
+    "Nothing extra is required beyond the normal suitability assessment",
+    "Furnish full details, in writing before the transaction is concluded, of the actual and comparative costs and benefits, and any loss of benefits or new waiting periods that will apply",
+    "Provide verbal disclosure only, and only if the client specifically asks",
+    "This only applies where the new policy is with a different insurer"
+  ],
+  correct:1,
+  explain:"Replacement business carries a specific, heightened disclosure duty under the Code: full written details of comparative costs, benefits, and any loss of existing benefits or newly imposed waiting periods, given before the transaction concludes \u2014 whether the replacement policy is with the same or a different insurer.",
+  ref:"General Code of Conduct (BN 80 of 2003), replacement of financial products provisions"
+},
+{
+  tag:"TRICKY", cat:"DEFINITION",
+  q:"Where a juristic representative (a company) is appointed to act as a representative of an FSP, what additional requirement applies to that juristic representative?",
+  opts:[
+    "None \u2014 juristic representatives are exempt from key individual requirements",
+    "It must itself appoint at least one key individual who meets the fit and proper requirements",
+    "The appointing FSP's own key individual automatically also serves as key individual for the juristic representative",
+    "Only a compliance officer is required for a juristic representative, not a key individual"
+  ],
+  correct:1,
+  explain:"Because a juristic representative is itself a juristic person, it must appoint its own key individual(s) to manage and oversee its financial services activities and ensure ongoing compliance \u2014 this is a separate appointment from the appointing FSP's key individual and cannot simply be assumed by them.",
+  ref:"FAIS Act 37 of 2002, section 1(1) \u2014 definition of \u201ckey individual\u201d"
+},
+{
+  tag:"SUPER TRICKY", cat:"CASE STUDY",
+  q:"A representative repeatedly advises a client to switch investment products every 12 months, generating fresh upfront commission each time, with no material change in the client's needs and no analysis of switching costs presented to the client. This is best characterised as:",
+  opts:[
+    "Acceptable practice, provided each individual switch was technically suitable at the time it was made",
+    "A likely breach of the general duty under section 2 of the Code and a case of churning, since the pattern prioritises commission generation over the client's interests",
+    "A matter only relevant if the client subsequently lodges a formal complaint",
+    "A matter for the compliance officer alone, not a personal breach by the representative"
+  ],
+  correct:1,
+  explain:"Section 2's general duty requires services to be rendered honestly, fairly, with due skill, care and diligence, and in the interests of clients \u2014 a repeated pattern of switching driven by commission rather than client need is a textbook case of churning and a breach of that duty by the representative personally, regardless of whether a complaint is ever lodged.",
+  ref:"General Code of Conduct (BN 80 of 2003), section 2 \u2014 general duty"
+},
+{
+  tag:"TRICKY", cat:"EXAMPLE",
+  q:"The FSCA's central register of persons debarred under section 14 of the FAIS Act is:",
+  opts:[
+    "Confidential, and accessible only to other FSPs on written request",
+    "Published on the FSCA's website or by other appropriate public media",
+    "Maintained only for representatives debarred more than once",
+    "Automatically destroyed after 12 months if the person is not reappointed"
+  ],
+  correct:1,
+  explain:"Section 14(7) requires the FSCA to maintain and continuously update a central register of all debarred persons, and that register must be published on the FSCA's website or other appropriate public media \u2014 it is a public consumer-protection tool, not a confidential industry-only record.",
+  ref:"FAIS Act 37 of 2002, section 14(7)"
+},
+{
+  tag:"SUPER TRICKY", cat:"DATE",
+  q:"Under the newly commenced FICA cross-border cash provisions (effective 1 July 2026), what is the primary regulatory consequence framework for non-compliance?",
+  opts:[
+    "A written warning only, with no criminal sanction available",
+    "Automatic referral of the matter to the FAIS Ombud for adjudication",
+    "Criminal offences under sections 54 and 55 of FICA, coupled with search, seizure and forfeiture powers under section 70",
+    "Automatic debarment of the traveller from rendering financial services"
+  ],
+  correct:2,
+  explain:"The framework that commenced on 1 July 2026 is criminal, not administrative: sections 54 and 55 create distinct offences for failures at different points in the cross-border cash reporting chain, and section 70 gives authorities search, seizure, and forfeiture powers over the cash or instruments concerned.",
+  ref:"FICA 38 of 2001, sections 54, 55 & 70 (commenced 1 July 2026)"
+},
+{
+  tag:"TRICKY", cat:"DEFINITION",
+  q:"An FSP operates a Linked Investment Service Provider (LISP) platform, administering client investments on an execution and administrative basis without exercising discretion. Which FSP licence category applies?",
+  opts:[
+    "Category I",
+    "Category II",
+    "Category IIA",
+    "Category III"
+  ],
+  correct:3,
+  explain:"Category III is the administrative FSP category, covering platforms like LISPs that administer investments on an execution basis without exercising investment discretion \u2014 discretion is what distinguishes Category II, and Category IIA is reserved specifically for hedge fund FSPs.",
+  ref:"FAIS Act 37 of 2002, Board Notice on FSP categories"
+},
+{
+  tag:"SUPER TRICKY", cat:"CASE STUDY",
+  q:"A client lodges a complaint with the FAIS Ombud only 10 days after first raising it with her FSP, without giving the FSP the standard opportunity to resolve it. What will the Ombud most likely do?",
+  opts:[
+    "Immediately investigate the complaint and issue a determination",
+    "Treat it as a premature complaint and refer or return it to the FSP for the standard six-week resolution window before proceeding",
+    "Reject the complaint permanently, with no further recourse for the client",
+    "Automatically escalate the matter as a formal enforcement referral to the FSCA"
+  ],
+  correct:1,
+  explain:"Before the Ombud will entertain a complaint, the FSP must generally be given six weeks to resolve it directly with the complainant. Approaching the Ombud after only 10 days means the complaint is premature \u2014 it gets sent back into that resolution window rather than investigated, rejected outright, or escalated to the FSCA.",
+  ref:"Ombud Council Rules for the Ombud for Financial Services Providers \u2014 premature complaints process"
+},
+{
+  tag:"TRICKY", cat:"DEFINITION",
+  q:"Which of the following, if discovered, would most directly threaten a representative's \u201chonesty and integrity\u201d fit and proper standing, rather than their \u201ccompetence\u201d standing?",
+  opts:[
+    "Failing to complete the required regulatory exam within the prescribed 24-month period",
+    "A recent conviction for fraud, or a recent sequestration",
+    "Lacking sufficient product-specific training hours for a newly added product category",
+    "Not yet meeting the CPD hour requirement for the current cycle"
+  ],
+  correct:1,
+  explain:"Honesty and integrity is a distinct fit and proper pillar concerned with character-based conduct such as dishonesty convictions or sequestration. Missed exam deadlines, insufficient product training, and outstanding CPD hours are all competence-pillar issues \u2014 correctable through further study or time \u2014 rather than integrity concerns.",
+  ref:"Determination of Fit and Proper Requirements for FSPs, Board Notice 194 of 2017"
+}
+];
+
+let current = 0;
+let answers = new Array(QUESTIONS.length).fill(null);
+let locked = new Array(QUESTIONS.length).fill(false);
+let timerInterval = null;
+let secondsLeft = 30*60;
+let timerStarted = false;
+let submitted = false;
+
+function buildJumpNav(){
+  const nav = document.getElementById('jumpNav');
+  nav.innerHTML = '';
+  QUESTIONS.forEach((q,i)=>{
+    const b = document.createElement('button');
+    b.textContent = i+1;
+    b.onclick = ()=>{ current=i; render(); scrollToCard(i); };
+    nav.appendChild(b);
+  });
+  refreshJumpNav();
+}
+function refreshJumpNav(){
+  const btns = document.getElementById('jumpNav').children;
+  for(let i=0;i<btns.length;i++){
+    btns[i].classList.toggle('answered', answers[i]!==null);
+    btns[i].classList.toggle('current', i===current);
+  }
+}
+function scrollToCard(i){
+  const el = document.getElementById('qcard-'+i);
+  if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function render(){
+  const body = document.getElementById('examBody');
+  body.innerHTML = '';
+  QUESTIONS.forEach((q,i)=>{
+    const card = document.createElement('div');
+    card.className = 'qcard';
+    card.id = 'qcard-'+i;
+
+    const tagClass = q.tag==='TRICKY' ? 'tricky' : 'supertricky';
+    let html = `
+      <div class="qhead">
+        <div class="qnum">Question ${i+1} of ${QUESTIONS.length}</div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span class="cat">${q.cat}</span>
+          <span class="tag ${tagClass}">${q.tag}</span>
+        </div>
+      </div>
+      <div class="qtext">${q.q}</div>
+      <div class="options">`;
+
+    q.opts.forEach((opt,j)=>{
+      let cls = 'opt';
+      if(answers[i]===j) cls += ' selected';
+      if(locked[i] || submitted){
+        if(j===q.correct) cls += ' correct';
+        else if(answers[i]===j) cls += ' incorrect';
+      }
+      html += `<div class="${cls}" data-i="${i}" data-j="${j}"><span class="letter">${String.fromCharCode(65+j)}</span><span>${opt}</span></div>`;
+    });
+
+    html += `</div>`;
+    html += `<div class="explain ${(locked[i]||submitted)?'show':''}">${q.explain}<span class="ref">Reference: ${q.ref}</span></div>`;
+
+    card.innerHTML = html;
+    body.appendChild(card);
+  });
+
+  body.querySelectorAll('.opt').forEach(el=>{
+    el.addEventListener('click', onOptionClick);
+  });
+
+  updateProgress();
+  refreshJumpNav();
+}
+
+function onOptionClick(e){
+  if(submitted) return;
+  const i = parseInt(e.currentTarget.dataset.i);
+  const j = parseInt(e.currentTarget.dataset.j);
+  if(locked[i]) return;
+
+  if(!timerStarted){ startTimer(); }
+
+  answers[i] = j;
+  locked[i] = true;
+  render();
+  updateProgress();
+}
+
+function updateProgress(){
+  const answered = answers.filter(a=>a!==null).length;
+  document.getElementById('progressText').textContent = `${answered} / ${QUESTIONS.length} answered`;
+  document.getElementById('progressFill').style.width = (answered/QUESTIONS.length*100)+'%';
+}
+
+function startTimer(){
+  timerStarted = true;
+  timerInterval = setInterval(()=>{
+    secondsLeft--;
+    const m = Math.floor(secondsLeft/60);
+    const s = secondsLeft%60;
+    const disp = document.getElementById('timerDisplay');
+    disp.textContent = `${m}:${s.toString().padStart(2,'0')}`;
+    if(secondsLeft<=300) disp.classList.add('warn');
+    if(secondsLeft<=0){
+      clearInterval(timerInterval);
+      submitExam();
+    }
+  },1000);
+}
+
+function submitExam(){
+  if(submitted) return;
+  submitted = true;
+  if(timerInterval) clearInterval(timerInterval);
+
+  let correctCount = 0;
+  let trickyTotal=0, trickyCorrect=0, superTotal=0, superCorrect=0;
+  QUESTIONS.forEach((q,i)=>{
+    const isCorrect = answers[i]===q.correct;
+    if(isCorrect) correctCount++;
+    if(q.tag==='TRICKY'){ trickyTotal++; if(isCorrect) trickyCorrect++; }
+    else { superTotal++; if(isCorrect) superCorrect++; }
+  });
+
+  render();
+
+  const pct = Math.round(correctCount/QUESTIONS.length*100);
+  document.getElementById('scoreNum').textContent = `${correctCount} / ${QUESTIONS.length}`;
+  document.getElementById('scorePct').textContent = `${pct}%`;
+  document.getElementById('bdTricky').textContent = `${trickyCorrect}/${trickyTotal}`;
+  document.getElementById('bdSuper').textContent = `${superCorrect}/${superTotal}`;
+
+  let verdict = '';
+  if(pct>=90) verdict = 'Exam ready \u2014 outstanding work.';
+  else if(pct>=70) verdict = 'Solid. Revisit the Super Tricky misses before you sit.';
+  else verdict = 'Re-study the flagged sections \u2014 review every explanation below.';
+  document.getElementById('verdict').textContent = verdict;
+
+  document.getElementById('results').classList.add('show');
+  document.getElementById('submitBtn').style.display='none';
+  document.getElementById('submitBtn2').style.display='none';
+  document.getElementById('results').scrollIntoView({behavior:'smooth'});
+}
+
+document.getElementById('submitBtn').addEventListener('click', submitExam);
+document.getElementById('submitBtn2').addEventListener('click', submitExam);
+document.getElementById('retakeBtn').addEventListener('click', ()=>{
+  answers = new Array(QUESTIONS.length).fill(null);
+  locked = new Array(QUESTIONS.length).fill(false);
+  submitted = false;
+  timerStarted = false;
+  secondsLeft = 30*60;
+  document.getElementById('timerDisplay').textContent = '30:00';
+  document.getElementById('timerDisplay').classList.remove('warn');
+  document.getElementById('results').classList.remove('show');
+  document.getElementById('submitBtn').style.display='';
+  document.getElementById('submitBtn2').style.display='';
+  window.scrollTo({top:0, behavior:'smooth'});
+  render();
+});
+
+buildJumpNav();
+render();
+</script>
+</body>
+</html>
